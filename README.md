@@ -44,16 +44,6 @@ Software y Audio: Aplicación móvil para Android, síntesis/muestras de audio p
 
 🗓️ Plan de Trabajo Detallado (6 Semanas)
 
-Etapa
-
-Tiempo
-
-Actividades Clave
-
-Entregables
-
-Recursos
-
 1. Electrónica y Conectividad
 
 Semanas 1 – 2
