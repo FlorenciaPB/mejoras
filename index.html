@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta de Mejora y Plan de Trabajo - Examen Final</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Fredoka', cursive, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 38%),
+        radial-gradient(circle at 82% 18%, rgba(249, 168, 212, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 78% 82%, rgba(244, 114, 182, 0.35) 0%, transparent 50%),
+        linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 45%, #fce7f3 100%);
+      color: #881337;
+      padding: 20px 14px;
+    }
+
+    .frame {
+      width: 1120px;
+      max-width: 98vw;
+      background: linear-gradient(135deg, 
+          #fce7f3 0%, 
+          #f472b6 22%, 
+          #f43f5e 48%, 
+          #fda4af 60%, 
+          #e11d48 85%, 
+          #9f1239 100%);
+      border: 4px solid #ffffff;
+      border-radius: 38px;
+      padding: 15px;
+      box-shadow: 
+        0 24px 50px rgba(136, 19, 55, 0.28),
+        inset 0 4px 10px rgba(255, 255, 255, 0.9);
+    }
+
+    .board {
+      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 55%, #fdf2f8 100%);
+      border: 3px solid #fecdd3;
+      border-radius: 24px;
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: inset 0 2px 12px rgba(244, 63, 94, 0.08);
+    }
+
+    .header {
+      text-align: center;
+      border-bottom: 2px dashed #fda4af;
+      padding-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .header-pill {
+      background: linear-gradient(90deg, #f43f5e, #ec4899);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(244, 63, 94, 0.3);
+    }
+
+    .header h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #881337;
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      color: #be185d;
+      font-weight: 600;
+    }
+
+    /* Navegación por pestañas para exposición oral */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: #ffffff;
+      color: #9f1239;
+      border: 2px solid #fbcfe8;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 6px rgba(136, 19, 55, 0.08);
+    }
+
+    .tab-btn:hover {
+      background: #fff1f2;
+      border-color: #f472b6;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.3);
+    }
+
+    .section-block {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-block.visible {
+      display: flex;
+    }
+
+    .section-banner {
+      background: linear-gradient(90deg, #e11d48 0%, #f472b6 100%);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 8px rgba(225, 29, 72, 0.2);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 2px solid #fbcfe8;
+      border-left: 5px solid #f43f5e;
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 6px 14px rgba(190, 24, 93, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      background: #ffe4e6;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      color: #881337;
+      font-weight: 700;
+    }
+
+    .card p, .card li {
+      font-size: 0.83rem;
+      color: #6b213c;
+      line-height: 1.4;
+    }
+
+    .card ul {
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Comparativa visual Antes vs Después */
+    .compare-box {
+      background: #fff5f7;
+      border: 2px solid #fecdd3;
+      border-radius: 20px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .compare-col {
+      background: #ffffff;
+      border: 2px solid #fbcfe8;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .compare-col.new {
+      border-color: #f43f5e;
+      background: linear-gradient(180deg, #ffffff 0%, #fff1f2 100%);
+    }
+
+    .compare-arrow {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #e11d48;
+      background: #ffe4e6;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fda4af;
+    }
+
+    /* Simulador visual de subpantalla de pentagrama */
+    .staff-demo {
+      background: #ffffff;
+      border: 2px solid #f472b6;
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 6px 16px rgba(190, 24, 93, 0.08);
+    }
+
+    .staff-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .staff-lines {
+      position: relative;
+      height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 16px;
+      background: #fff5f7;
+      border-radius: 12px;
+      border: 1.5px solid #fecdd3;
+    }
+
+    .staff-line {
+      width: 100%;
+      height: 1.5px;
+      background: #fda4af;
+    }
+
+    .note-dot {
+      position: absolute;
+      width: 18px;
+      height: 14px;
+      border-radius: 50%;
+      background: #e11d48;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(225, 29, 72, 0.4);
+      transform: rotate(-15deg);
+      transition: top 0.2s ease;
+    }
+
+    .staff-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .note-pill-btn {
+      background: #ffe4e6;
+      color: #881337;
+      border: 1.5px solid #fda4af;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .note-pill-btn.correct {
+      background: #f43f5e;
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    /* Tabla de Plan de Trabajo */
+    .plan-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #fbcfe8;
+      font-size: 0.82rem;
+    }
+
+    .plan-table th {
+      background: linear-gradient(90deg, #be185d, #e11d48);
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+    }
+
+    .plan-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #fce7f3;
+      color: #6b213c;
+      vertical-align: top;
+      line-height: 1.35;
+    }
+
+    .plan-table tr:nth-child(even) td {
+      background: #fff5f7;
+    }
+
+    .week-pill {
+      display: inline-block;
+      background: #ffe4e6;
+      color: #be123c;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-size: 0.75rem;
+    }
+
+    @media (max-width: 860px) {
+      .grid-3, .grid-2, .compare-box {
+        grid-template-columns: 1fr;
+      }
+      .compare-arrow {
+        margin: 0 auto;
+        transform: rotate(90deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="frame">
+    <div class="board">
+
+      <div class="header">
+        <span class="header-pill">Bloque 3 • Propuesta de Evolución a Producto</span>
+        <h1>PROPUESTA DE MEJORA: CONTROLADOR Y APP DE APRENDIZAJE MUSICAL</h1>
+        <p>Evolución desde prototipo Arduino/PLA (Entrega N° 5) hacia ecosistema móvil Android con aprendizaje en pentagrama</p>
+      </div>
+
+      <!-- Pestañas de navegación para la presentación -->
+      <div class="tabs-bar">
+        <button class="tab-btn active" onclick="showTab('all', this)">Vista Completa (Resumen)</button>
+        <button class="tab-btn" onclick="showTab('diagnostico', this)">1. Diagnóstico Crítico</button>
+        <button class="tab-btn" onclick="showTab('propuesta', this)">2. Propuesta y Mecánica Musical</button>
+        <button class="tab-btn" onclick="showTab('plan', this)">3. Plan de Trabajo (6 Semanas)</button>
+      </div>
+
+      <!-- BLOQUE 1: DIAGNÓSTICO CRÍTICO -->
+      <div class="section-block visible" id="sec-diagnostico">
+        <div class="section-banner">
+          <span>1. DIAGNÓSTICO CRÍTICO DEL PROTOTIPO ACTUAL</span>
+          <span>Estado Base: Entrega N° 5</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge">Manufactura y Ergonomía</span>
+            <h3>Volumen Interno y Agarre</h3>
+            <p>La carcasa actual en PLA no optimiza al máximo el espacio interior: resulta voluminosa para sostenerla cómodamente en una mano y utiliza componentes estándar de perfil alto.</p>
+          </div>
+
+          <div class="card">
+            <span class="badge">Arquitectura Técnica</span>
+            <h3>Dependencia de Cable y PC</h3>
+            <p>Requiere conexión física vía USB (Web Serial) a un computador para procesar el audio, limitando su portabilidad y restringiendo el acceso a usuarios que solo usan celular.</p>
+          </div>
+
+          <div class="card">
+            <span class="badge">Profundidad Pedagógica</span>
+            <h3>Alcance Musical y Feedback</h3>
+            <p>El juego actual funciona como relajación por asociación de color, pero carece de lectura de pentagrama, progresión por canciones reales y respuesta háptica (vibración) en el control.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE 2: PROPUESTA DE REDISEÑO -->
+      <div class="section-block visible" id="sec-propuesta">
+        <div class="section-banner">
+          <span>2. PROPUESTA CONCRETA DE REDISEÑO Y APRENDIZAJE MUSICAL</span>
+          <span>Hardware + App Android</span>
+        </div>
+
+        <div class="compare-box">
+          <div class="compare-col">
+            <span class="badge">Prototipo Actual</span>
+            <h3>Arduino Uno + Carcasa PLA</h3>
+            <ul>
+              <li>Conexión cableada USB obligatoria a PC.</li>
+              <li>Sin vibración ni respuesta física al acertar.</li>
+              <li>Mecánica única basada solo en colorimetría.</li>
+              <li>Un solo timbre sonoro sin progresión.</li>
+            </ul>
+          </div>
+
+          <div class="compare-arrow">➔</div>
+
+          <div class="compare-col new">
+            <span class="badge">Producto Rediseñado</span>
+            <h3>Controlador Bluetooth + App Android</h3>
+            <ul>
+              <li><strong>Diseño ergonómico compacto:</strong> Carcasa de mano con componentes de bajo perfil, PCB dedicada y motor de <strong>vibración háptica</strong>.</li>
+              <li><strong>Ecosistema Android accesible:</strong> Jugable directamente en smartphone/tablet, con el controlador físico como accesorio opcional.</li>
+              <li><strong>Aprendizaje por canciones y pentagrama:</strong> Desafíos por frases musicales acumulativas y economía de estrellitas.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Mini simulación visual de la mecánica propuesta -->
+        <div class="staff-demo">
+          <div class="staff-header">
+            <span class="badge">Nueva Mecánica: Subpantalla de Memoria Melódica</span>
+            <span style="font-size: 0.78rem; font-weight: 700; color: #be185d;">⭐ Estrellitas: Desbloquea Instrumentos (Piano ➔ Violín ➔ Sintetizador) y Personajes</span>
+          </div>
+          <div class="staff-lines">
+            <div class="staff-line"></div>
+            <div class="staff-line"></div>
+            <div class="staff-line"></div>
+            <div class="staff-line"></div>
+            <div class="staff-line"></div>
+            <div class="note-dot" id="demoNoteDot" style="left: 28%; top: 46px;"></div>
+            <div class="note-dot" style="left: 55%; top: 32px; opacity: 0.45;"></div>
+            <span style="position: absolute; right: 16px; top: 26px; font-size: 0.78rem; font-weight: 700; color: #881337;">¿Qué nota sonó en la frase anterior del coro?</span>
+          </div>
+          <div class="staff-controls">
+            <span style="font-size: 0.78rem; color: #6b213c;">🎛️ <strong>Potenciómetro:</strong> sube/baja en el pentagrama para igualar el tono • <strong>Sin etiqueta escrita</strong> para entrenar oído y lectura:</span>
+            <div style="display: flex; gap: 6px;">
+              <button class="note-pill-btn" onclick="moverNota(54, this)">Do</button>
+              <button class="note-pill-btn correct" onclick="moverNota(46, this)">Mi ✓</button>
+              <button class="note-pill-btn" onclick="moverNota(32, this)">Sol</button>
+              <button class="note-pill-btn" onclick="moverNota(18, this)">Si♭</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE 3: PLAN DE TRABAJO DETALLADO -->
+      <div class="section-block visible" id="sec-plan">
+        <div class="section-banner">
+          <span>3. PLAN DE TRABAJO DETALLADO PARA PRODUCCIÓN</span>
+          <span>Duración Total: 6 Semanas</span>
+        </div>
+
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th style="width: 17%;">Etapa</th>
+              <th style="width: 11%;">Tiempo</th>
+              <th style="width: 32%;">Actividades Clave</th>
+              <th style="width: 22%;">Entregables</th>
+              <th style="width: 18%;">Recursos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Electrónica y Háptica</strong></td>
+              <td><span class="week-pill">Sem. 1 – 2</span></td>
+              <td>Migración a microcontrolador Bluetooth (ESP32), integración de motor vibrador háptico y diseño de PCB compacta.</td>
+              <td>Esquemático, archivos Gerber de PCB y prototipo inalámbrico funcional.</td>
+              <td>ESP32, micromotor vibrador, KiCad, estación de soldadura.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Diseño Industrial y DFM</strong></td>
+              <td><span class="week-pill">Sem. 3 – 4</span></td>
+              <td>Rediseño ergonómico de carcasa de bolsillo, selección de potenciómetro/pulsador de bajo perfil y uniones <em>snap-fit</em>.</td>
+              <td>Modelado CAD, planos técnicos y carcasa ergonómica impresa.</td>
+              <td>Rhinoceros 3D, impresora 3D FabLab, filamento PLA/resina.</td>
+            </tr>
+            <tr>
+              <td><strong>3. App Android y Motor Musical</strong></td>
+              <td><span class="week-pill">Sem. 4 – 5</span></td>
+              <td>Desarrollo en Android con segmentación de canciones por frases acumulativas, pentagrama interactivo, sistema de estrellas, personajes e instrumentos desbloqueables.</td>
+              <td>APK funcional con librería de canciones, timbres (piano, cuerda, viento) y conexión BLE.</td>
+              <td>Android / Web Audio, muestras de instrumentos DAW, smartphone.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Validación y Lote Piloto</strong></td>
+              <td><span class="week-pill">Sem. 6</span></td>
+              <td>Pruebas con 10 usuarios sin formación musical para medir retención de notas, comodidad de agarre y respuesta háptica.</td>
+              <td>Informe de métricas UX, ajustes finales y lote piloto ensamblado.</td>
+              <td>Prototipos beta, pauta de evaluación y métricas de acierto.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function showTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const diag = document.getElementById('sec-diagnostico');
+      const prop = document.getElementById('sec-propuesta');
+      const plan = document.getElementById('sec-plan');
+
+      if (tab === 'all') {
+        diag.classList.add('visible');
+        prop.classList.add('visible');
+        plan.classList.add('visible');
+      } else {
+        diag.classList.toggle('visible', tab === 'diagnostico');
+        prop.classList.toggle('visible', tab === 'propuesta');
+        plan.classList.toggle('visible', tab === 'plan');
+      }
+    }
+
+    function moverNota(topPx, btn) {
+      const dot = document.getElementById('demoNoteDot');
+      dot.style.top = topPx + 'px';
+      document.querySelectorAll('.note-pill-btn').forEach(b => b.classList.remove('correct'));
+      btn.classList.add('correct');
+    }
+  </script>
+</body>
+</html>
