@@ -93,7 +93,6 @@
       font-weight: 600;
     }
 
-    /* Navegación por pestañas + botón de previsualización */
     .tabs-bar {
       display: flex;
       flex-wrap: wrap;
@@ -126,29 +125,6 @@
       color: #ffffff;
       border-color: #ffffff;
       box-shadow: 0 4px 10px rgba(225, 29, 72, 0.3);
-    }
-
-    /* Botón destacado para abrir el prototipo del juego */
-    .btn-launch-demo {
-      background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
-      color: #713f12;
-      border: 2px solid #ffffff;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-family: 'Fredoka', cursive, sans-serif;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(202, 138, 4, 0.32);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-launch-demo:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 6px 16px rgba(202, 138, 4, 0.42);
     }
 
     .section-block {
@@ -220,13 +196,6 @@
       line-height: 1.4;
     }
 
-    .card ul {
-      padding-left: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
     .compare-box {
       background: #fff5f7;
       border: 2px solid #fecdd3;
@@ -250,6 +219,12 @@
       background: linear-gradient(180deg, #ffffff 0%, #fff1f2 100%);
     }
 
+    .compare-col h3 {
+      font-size: 1rem;
+      color: #881337;
+      margin-top: 6px;
+    }
+
     .compare-col ul {
       padding-left: 16px;
       margin-top: 6px;
@@ -258,6 +233,7 @@
       gap: 4px;
       font-size: 0.82rem;
       color: #6b213c;
+      line-height: 1.4;
     }
 
     .compare-arrow {
@@ -274,50 +250,6 @@
       border: 2px solid #fda4af;
     }
 
-    /* Tarjeta resumen de mecánica + botón de acceso al juego */
-    .mechanic-cta-card {
-      background: #ffffff;
-      border: 2px solid #f472b6;
-      border-radius: 18px;
-      padding: 14px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 6px 16px rgba(190, 24, 93, 0.08);
-    }
-
-    .mechanic-cta-text {
-      flex: 1;
-      min-width: 260px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .btn-preview-big {
-      background: linear-gradient(180deg, #f43f5e 0%, #be185d 100%);
-      color: #ffffff;
-      border: 2px solid #ffffff;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-family: 'Fredoka', cursive, sans-serif;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      box-shadow: 0 5px 14px rgba(225, 29, 72, 0.35);
-      transition: transform 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-preview-big:hover {
-      transform: translateY(-2px);
-    }
-
-    /* Tabla de Plan de Trabajo */
     .plan-table {
       width: 100%;
       border-collapse: collapse;
@@ -359,438 +291,6 @@
       font-size: 0.75rem;
     }
 
-    /* ============================================================
-       MODAL OVERLAY: PREVISUALIZACIÓN DEL JUEGO CON MEJORAS
-       ============================================================ */
-    .game-modal-overlay {
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 40%),
-        linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 45%, #fce7f3 100%);
-      z-index: 9999;
-      display: none;
-      flex-direction: column;
-      overflow-y: auto;
-    }
-
-    .game-modal-overlay.open {
-      display: flex;
-    }
-
-    .game-modal-overlay.theme-fairy {
-      background: linear-gradient(135deg, #fae8ff 0%, #f5d0fe 45%, #fbcfe8 100%);
-    }
-
-    .game-modal-overlay.theme-cat {
-      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 50%, #fed7aa 100%);
-    }
-
-    .game-topbar {
-      height: 56px;
-      background: linear-gradient(90deg, #881337 0%, #be185d 50%, #e11d48 100%);
-      border-bottom: 2px solid #fecdd3;
-      padding: 0 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-      flex-shrink: 0;
-    }
-
-    .btn-back-lamina {
-      background: linear-gradient(180deg, #ffffff 0%, #ffe4e6 100%);
-      color: #881337;
-      border: 2px solid #fda4af;
-      border-radius: 999px;
-      padding: 7px 16px;
-      font-family: 'Fredoka', cursive, sans-serif;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #9f1239;
-    }
-
-    .btn-back-lamina:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #9f1239;
-    }
-
-    .game-topbar-title {
-      color: #ffffff;
-      font-size: 0.95rem;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .game-stage-center {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px 12px;
-    }
-
-    .layout {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-      align-items: center;
-      justify-content: center;
-      max-width: 1060px;
-      width: 100%;
-    }
-
-    .phone-frame {
-      width: 560px;
-      max-width: 96vw;
-      background: linear-gradient(135deg, #fce7f3 0%, #f472b6 30%, #e11d48 80%, #9f1239 100%);
-      border: 4px solid #ffffff;
-      border-radius: 36px;
-      padding: 14px;
-      box-shadow: 0 24px 48px rgba(136, 19, 55, 0.28), inset 0 3px 8px rgba(255,255,255,0.9);
-      transition: transform 0.1s ease;
-    }
-
-    .phone-frame.vibrate {
-      animation: hapticShake 0.25s ease;
-    }
-
-    @keyframes hapticShake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-4px) rotate(-0.5deg); }
-      50% { transform: translateX(4px) rotate(0.5deg); }
-      75% { transform: translateX(-3px); }
-    }
-
-    .app-screen {
-      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 55%, #fdf2f8 100%);
-      border: 3px solid #fecdd3;
-      border-radius: 24px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .top-hud {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      border-bottom: 2px dashed #fda4af;
-      padding-bottom: 10px;
-    }
-
-    .app-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #881337;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .stars-badge {
-      background: linear-gradient(90deg, #fef08a, #fde047);
-      color: #854d0e;
-      border: 2px solid #ffffff;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      box-shadow: 0 3px 8px rgba(202, 138, 4, 0.25);
-    }
-
-    .song-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #fff5f7;
-      border: 1.5px solid #fbcfe8;
-      border-radius: 14px;
-      padding: 8px 12px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    select, .pill-btn {
-      font-family: 'Fredoka', cursive, sans-serif;
-      font-weight: 700;
-      font-size: 0.8rem;
-      border-radius: 999px;
-      padding: 6px 12px;
-      border: 1.5px solid #fda4af;
-      background: #ffffff;
-      color: #881337;
-      cursor: pointer;
-    }
-
-    .pill-btn.primary {
-      background: linear-gradient(180deg, #f43f5e, #e11d48);
-      color: #ffffff;
-      border-color: #ffffff;
-    }
-
-    .staff-card {
-      background: #ffffff;
-      border: 2px solid #fbcfe8;
-      border-radius: 18px;
-      padding: 12px 14px;
-      box-shadow: 0 6px 14px rgba(190, 24, 93, 0.07);
-    }
-
-    .phrase-info {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #be185d;
-      margin-bottom: 8px;
-    }
-
-    .staff-canvas {
-      position: relative;
-      height: 118px;
-      background: #fff5f7;
-      border: 1.5px solid #fecdd3;
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .s-line {
-      width: 100%;
-      height: 1.5px;
-      background: #fda4af;
-    }
-
-    .sequence-notes {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      padding: 0 24px;
-    }
-
-    .seq-note {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .seq-head {
-      width: 24px;
-      height: 18px;
-      border-radius: 50%;
-      background: #fbcfe8;
-      border: 2px solid #f472b6;
-      transform: rotate(-15deg);
-    }
-
-    .seq-note.active .seq-head {
-      background: #f43f5e;
-      border-color: #ffffff;
-      box-shadow: 0 0 12px rgba(244, 63, 94, 0.65);
-      transform: rotate(-15deg) scale(1.2);
-    }
-
-    .seq-note.done .seq-head {
-      background: #10b981;
-      border-color: #ffffff;
-    }
-
-    .seq-label {
-      margin-top: 3px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #881337;
-      background: rgba(255,255,255,0.9);
-      padding: 1px 6px;
-      border-radius: 8px;
-    }
-
-    .corchea-cursor {
-      position: absolute;
-      right: 18px;
-      font-size: 1.45rem;
-      transition: top 0.12s ease;
-      filter: drop-shadow(0 2px 4px rgba(136, 19, 55, 0.3));
-    }
-
-    .quiz-modal {
-      position: absolute;
-      inset: 12px;
-      background: rgba(255, 241, 242, 0.97);
-      border: 3px solid #f43f5e;
-      border-radius: 20px;
-      padding: 16px;
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      text-align: center;
-      z-index: 20;
-      box-shadow: 0 12px 28px rgba(136, 19, 55, 0.25);
-    }
-
-    .quiz-modal.open {
-      display: flex;
-    }
-
-    .quiz-staff {
-      width: 100%;
-      height: 86px;
-      background: #ffffff;
-      border: 2px solid #fbcfe8;
-      border-radius: 14px;
-      position: relative;
-      padding: 12px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .quiz-dot {
-      position: absolute;
-      left: 48%;
-      width: 24px;
-      height: 18px;
-      border-radius: 50%;
-      background: #e11d48;
-      border: 2px solid #ffffff;
-      box-shadow: 0 0 12px rgba(225, 29, 72, 0.5);
-      transform: translateX(-50%) rotate(-15deg);
-      transition: top 0.1s ease;
-    }
-
-    .note-choices {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
-    }
-
-    .choice-btn {
-      background: #ffffff;
-      border: 2px solid #fda4af;
-      color: #881337;
-      font-family: 'Fredoka', cursive, sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .choice-btn:hover {
-      background: #f43f5e;
-      color: #ffffff;
-      border-color: #ffffff;
-    }
-
-    .side-panel {
-      width: 340px;
-      max-width: 96vw;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .controller-box, .shop-box {
-      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%);
-      border: 3px solid #ffffff;
-      border-radius: 26px;
-      padding: 16px;
-      box-shadow: 0 14px 30px rgba(136, 19, 55, 0.18);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .box-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #881337;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .pot-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    input[type="range"] {
-      flex: 1;
-      accent-color: #e11d48;
-      cursor: pointer;
-    }
-
-    .action-pulse-btn {
-      width: 100%;
-      padding: 11px;
-      border-radius: 999px;
-      border: 2px solid #ffffff;
-      background: linear-gradient(180deg, #f43f5e, #be185d);
-      color: #ffffff;
-      font-family: 'Fredoka', cursive, sans-serif;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
-    }
-
-    .action-pulse-btn:active {
-      transform: translateY(2px);
-    }
-
-    .unlock-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .unlock-item {
-      background: #fff5f7;
-      border: 2px solid #fbcfe8;
-      border-radius: 14px;
-      padding: 7px 4px;
-      text-align: center;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #881337;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .unlock-item.selected {
-      background: #ffe4e6;
-      border-color: #e11d48;
-      box-shadow: 0 3px 8px rgba(225, 29, 72, 0.2);
-    }
-
-    .status-toast {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #be185d;
-      text-align: center;
-      background: #ffe4e6;
-      padding: 6px 10px;
-      border-radius: 999px;
-    }
-
     @media (max-width: 860px) {
       .grid-3, .compare-box {
         grid-template-columns: 1fr;
@@ -813,13 +313,12 @@
         <p>Evolución desde prototipo Arduino/PLA (Entrega N° 5) hacia ecosistema móvil Android con aprendizaje en pentagrama</p>
       </div>
 
-      <!-- Pestañas de navegación + botón directo a previsualización -->
+      <!-- Pestañas de navegación para la presentación -->
       <div class="tabs-bar">
         <button class="tab-btn active" onclick="showTab('all', this)">Vista Completa (Resumen)</button>
         <button class="tab-btn" onclick="showTab('diagnostico', this)">1. Diagnóstico Crítico</button>
         <button class="tab-btn" onclick="showTab('propuesta', this)">2. Propuesta de Rediseño</button>
         <button class="tab-btn" onclick="showTab('plan', this)">3. Plan de Trabajo (6 Semanas)</button>
-        <button class="btn-launch-demo" onclick="abrirPrevisualizacionJuego()">🎮 Previsualización del Juego con Mejoras</button>
       </div>
 
       <!-- BLOQUE 1: DIAGNÓSTICO CRÍTICO -->
@@ -877,23 +376,10 @@
             <ul>
               <li><strong>Diseño ergonómico compacto:</strong> Carcasa de mano con componentes de bajo perfil, PCB dedicada y motor de <strong>vibración háptica</strong>.</li>
               <li><strong>Ecosistema Android accesible:</strong> Jugable directamente en smartphone/tablet, con el controlador físico como accesorio opcional.</li>
-              <li><strong>Aprendizaje por canciones y pentagrama:</strong> Desafíos por frases musicales acumulativas y economía de estrellitas.</li>
+              <li><strong>Aprendizaje por canciones y pentagrama:</strong> Desafíos por frases musicales acumulativas (sin etiquetas escritas) usando el potenciómetro para igualar el tono.</li>
+              <li><strong>Gamificación con estrellitas:</strong> Desbloqueo de personajes con ayudas/estéticas y nuevos instrumentos con timbres más complejos (Piano ➔ Violín ➔ Sintetizador).</li>
             </ul>
           </div>
-        </div>
-
-        <!-- Bloque de mecánica con botón para probar la interfaz rediseñada -->
-        <div class="mechanic-cta-card">
-          <div class="mechanic-cta-text">
-            <span class="badge">Nueva Mecánica: Pentagrama, Frases Musicales y Timbres</span>
-            <h3 style="font-size: 1rem; color: #881337;">Aprendizaje progresivo sin etiquetas y desbloqueo con estrellitas</h3>
-            <p style="font-size: 0.82rem; color: #6b213c; line-height: 1.4;">
-              La canción se divide en frases acumulativas (evitando repetir coros idénticos). Al terminar una frase, se abre una <strong>subpantalla sin etiqueta escrita</strong> donde giras el potenciómetro para ubicar la nota en el pentagrama por oído, ganas <strong>estrellitas</strong> y desbloqueas personajes o instrumentos con timbres más complejos (Piano ➔ Violín ➔ Sintetizador).
-            </p>
-          </div>
-          <button class="btn-preview-big" onclick="abrirPrevisualizacionJuego()">
-            🎮 Probar Interfaz del Juego Mejorado
-          </button>
         </div>
       </div>
 
@@ -950,126 +436,7 @@
     </div>
   </div>
 
-  <!-- ============================================================
-       PANTALLA SUPERPUESTA: PREVISUALIZACIÓN DEL JUEGO CON MEJORAS
-       ============================================================ -->
-  <div class="game-modal-overlay" id="gameModalOverlay">
-    <div class="game-topbar">
-      <button class="btn-back-lamina" onclick="cerrarPrevisualizacionJuego()">← Volver a la Lámina</button>
-      <div class="game-topbar-title">🎮 Previsualización: Melodía Pocket (Android + Controlador BLE)</div>
-      <div style="width: 130px;"></div>
-    </div>
-
-    <div class="game-stage-center">
-      <div class="layout">
-        <!-- APP MÓVIL ANDROID -->
-        <div class="phone-frame" id="phoneFrame">
-          <div class="app-screen">
-            <div class="top-hud">
-              <div class="app-title"><span id="charIcon">🎵</span> Melodía Pocket</div>
-              <div class="stars-badge">⭐ <span id="starCount">3</span> Estrellitas</div>
-            </div>
-
-            <div class="song-bar">
-              <select id="songSelect" onchange="cargarCancion()">
-                <option value="estrellita">🎶 Estrellita (Coro)</option>
-                <option value="alegria">🎶 Himno de la Alegría</option>
-              </select>
-              <button class="pill-btn" onclick="escucharFrase()">🔊 Escuchar Frase</button>
-              <button class="pill-btn primary" onclick="abrirDesafio()">🧠 Subpantalla Reto</button>
-            </div>
-
-            <div class="staff-card">
-              <div class="phrase-info">
-                <span id="phraseLabel">Frase 1 de 2 • Aprendizaje Progresivo</span>
-                <span id="instLabel">Timbre: Piano 🎹</span>
-              </div>
-
-              <div class="staff-canvas">
-                <div class="s-line"></div>
-                <div class="s-line"></div>
-                <div class="s-line"></div>
-                <div class="s-line"></div>
-                <div class="s-line"></div>
-
-                <div class="sequence-notes" id="sequenceNotes"></div>
-                <div class="corchea-cursor" id="corcheaCursor" style="top: 76px;">🎵</div>
-              </div>
-            </div>
-
-            <div class="status-toast" id="statusToast">
-              Mueve el potenciómetro para ubicar la nota en el pentagrama y presiona el botón para tocarla.
-            </div>
-
-            <!-- SUBPANTALLA EMERGENTE DE DESAFÍO SIN ETIQUETA ESCRITA -->
-            <div class="quiz-modal" id="quizModal">
-              <div>
-                <span style="background:#ffe4e6; color:#be123c; padding:3px 10px; border-radius:999px; font-size:0.7rem; font-weight:700;">SUBPANTALLA • MEMORIA MELÓDICA</span>
-                <h3 style="font-size:1.05rem; margin-top:6px;">¿Qué nota sonó en la frase anterior?</h3>
-                <p style="font-size:0.76rem; color:#be185d;">Gira el potenciómetro para igualar el sonido en el pentagrama (sin etiqueta escrita) y elige su nombre:</p>
-              </div>
-
-              <div class="quiz-staff">
-                <div class="s-line"></div>
-                <div class="s-line"></div>
-                <div class="s-line"></div>
-                <div class="s-line"></div>
-                <div class="s-line"></div>
-                <div class="quiz-dot" id="quizDot" style="top: 44px;"></div>
-              </div>
-
-              <div style="display:flex; gap:8px;">
-                <button class="pill-btn" onclick="reproducirNota(quizTargetNote)">🔊 Repetir Nota Reto</button>
-                <button class="pill-btn" onclick="reproducirNota(NOTAS[potIndex])">🎛️ Oír mi Posición</button>
-              </div>
-
-              <div class="note-choices" id="noteChoices"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- PANEL LATERAL: CONTROLADOR BLUETOOTH + TIENDA DE ESTRELLITAS -->
-        <div class="side-panel">
-          <div class="controller-box">
-            <div class="box-title">
-              <span>🎛️ Controlador Ergonómico BLE</span>
-              <span style="font-size:0.7rem; color:#10b981;">● Háptico ON</span>
-            </div>
-            <p style="font-size:0.76rem; color:#6b213c;">Simula el potenciómetro físico subiendo y bajando por las líneas del pentagrama:</p>
-            <div class="pot-row">
-              <span style="font-size:0.75rem; font-weight:700;">Grave</span>
-              <input type="range" id="potSlider" min="0" max="6" value="0" oninput="actualizarPotenciometro(this.value)">
-              <span style="font-size:0.75rem; font-weight:700;">Agudo</span>
-            </div>
-            <button class="action-pulse-btn" onclick="presionarBotonControl()">🔘 Tocar Nota / Confirmar (Vibración)</button>
-          </div>
-
-          <div class="shop-box">
-            <div class="box-title">
-              <span>🎹 Timbres (Dificultad Auditiva)</span>
-            </div>
-            <div class="unlock-grid">
-              <div class="unlock-item selected" id="inst-piano" onclick="seleccionarInstrumento('piano', 0, this)">🎹 Piano<br><small>Base</small></div>
-              <div class="unlock-item" id="inst-violin" onclick="seleccionarInstrumento('violin', 2, this)">🎻 Violín<br><small>⭐ 2</small></div>
-              <div class="unlock-item" id="inst-synth" onclick="seleccionarInstrumento('synth', 4, this)">🎛️ Synth<br><small>⭐ 4</small></div>
-            </div>
-
-            <div class="box-title" style="margin-top:4px;">
-              <span>🧸 Personajes y Ayudas</span>
-            </div>
-            <div class="unlock-grid">
-              <div class="unlock-item selected" onclick="seleccionarPersonaje('🎵', 'default', 0, this)">🎵 Corchea<br><small>Clásico</small></div>
-              <div class="unlock-item" onclick="seleccionarPersonaje('🐱', 'cat', 2, this)">🐱 Gato<br><small>⭐ 2 • +Pista</small></div>
-              <div class="unlock-item" onclick="seleccionarPersonaje('🧚‍♀️', 'fairy', 4, this)">🧚‍♀️ Hada<br><small>⭐ 4 • Escudo</small></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
-    /* NAVEGACIÓN DE LA LÁMINA */
     function showTab(tab, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -1088,218 +455,6 @@
         plan.classList.toggle('visible', tab === 'plan');
       }
     }
-
-    function abrirPrevisualizacionJuego() {
-      document.getElementById('gameModalOverlay').classList.add('open');
-      renderPentagrama();
-    }
-
-    function cerrarPrevisualizacionJuego() {
-      document.getElementById('gameModalOverlay').classList.remove('open');
-    }
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') cerrarPrevisualizacionJuego();
-    });
-
-    /* LÓGICA INTERACTIVA DEL PROTOTIPO DE JUEGO MEJORADO */
-    const NOTAS = [
-      { nombre: 'Do', freq: 261.63, top: 76 },
-      { nombre: 'Re', freq: 293.66, top: 66 },
-      { nombre: 'Mi', freq: 329.63, top: 56 },
-      { nombre: 'Fa', freq: 349.23, top: 46 },
-      { nombre: 'Sol', freq: 392.00, top: 36 },
-      { nombre: 'La', freq: 440.00, top: 26 },
-      { nombre: 'Si♭', freq: 466.16, top: 16 }
-    ];
-
-    const CANCIONES = {
-      estrellita: [
-        { titulo: 'Frase 1 de 2 • Inicio del Coro', notas: [0, 0, 4, 4, 5, 5, 4] },
-        { titulo: 'Frase 2 de 2 • Respuesta Melódica', notas: [3, 3, 2, 2, 1, 1, 0] }
-      ],
-      alegria: [
-        { titulo: 'Frase 1 de 2 • Tema Principal', notas: [2, 2, 3, 4, 4, 3, 2, 1] },
-        { titulo: 'Frase 2 de 2 • Cierre de Frase', notas: [0, 0, 1, 2, 2, 1, 1] }
-      ]
-    };
-
-    let audioCtx = null;
-    let currentSong = 'estrellita';
-    let phraseIdx = 0;
-    let stepIdx = 0;
-    let potIndex = 0;
-    let stars = 3;
-    let instrument = 'piano';
-    let quizOpen = false;
-    let quizTargetNote = NOTAS[4];
-
-    function reproducirNota(notaObj) {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      if (instrument === 'piano') {
-        osc.type = 'triangle';
-        gain.gain.setValueAtTime(0.32, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
-      } else if (instrument === 'violin') {
-        osc.type = 'sawtooth';
-        gain.gain.setValueAtTime(0.02, now);
-        gain.gain.linearRampToValueAtTime(0.2, now + 0.15);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
-      } else {
-        osc.type = 'sine';
-        gain.gain.setValueAtTime(0.28, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
-      }
-
-      osc.frequency.value = notaObj.freq;
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.85);
-    }
-
-    function vibrarControl() {
-      const frame = document.getElementById('phoneFrame');
-      frame.classList.remove('vibrate');
-      void frame.offsetWidth;
-      frame.classList.add('vibrate');
-      if (navigator.vibrate) navigator.vibrate(45);
-    }
-
-    function cargarCancion() {
-      currentSong = document.getElementById('songSelect').value;
-      phraseIdx = 0;
-      stepIdx = 0;
-      renderPentagrama();
-    }
-
-    function renderPentagrama() {
-      const frase = CANCIONES[currentSong][phraseIdx];
-      document.getElementById('phraseLabel').textContent = frase.titulo;
-      const cont = document.getElementById('sequenceNotes');
-      cont.innerHTML = '';
-
-      frase.notas.forEach((nIdx, i) => {
-        const nota = NOTAS[nIdx];
-        const div = document.createElement('div');
-        div.className = 'seq-note' + (i < stepIdx ? ' done' : (i === stepIdx ? ' active' : ''));
-        div.style.marginTop = (nota.top - 48) + 'px';
-        div.innerHTML = `<div class="seq-head"></div><div class="seq-label">${nota.nombre}</div>`;
-        cont.appendChild(div);
-      });
-    }
-
-    function actualizarPotenciometro(val) {
-      potIndex = parseInt(val, 10);
-      const nota = NOTAS[potIndex];
-      document.getElementById('corcheaCursor').style.top = nota.top + 'px';
-      document.getElementById('quizDot').style.top = (nota.top - 14) + 'px';
-      reproducirNota(nota);
-    }
-
-    function presionarBotonControl() {
-      const notaActual = NOTAS[potIndex];
-      reproducirNota(notaActual);
-
-      if (quizOpen) {
-        verificarRespuestaQuiz(notaActual.nombre);
-        return;
-      }
-
-      const frase = CANCIONES[currentSong][phraseIdx];
-      const esperada = NOTAS[frase.notas[stepIdx]];
-
-      if (notaActual.nombre === esperada.nombre) {
-        vibrarControl();
-        stepIdx++;
-        document.getElementById('statusToast').textContent = `✨ ¡Bien! Tocaste ${notaActual.nombre} con vibración háptica.`;
-
-        if (stepIdx >= frase.notas.length) {
-          setTimeout(() => abrirDesafio(), 450);
-        } else {
-          renderPentagrama();
-        }
-      } else {
-        document.getElementById('statusToast').textContent = `🎯 Buscas ${esperada.nombre} (estás en ${notaActual.nombre}). Ajusta el potenciómetro.`;
-      }
-    }
-
-    function escucharFrase() {
-      const frase = CANCIONES[currentSong][phraseIdx];
-      frase.notas.forEach((nIdx, i) => {
-        setTimeout(() => reproducirNota(NOTAS[nIdx]), i * 360);
-      });
-    }
-
-    function abrirDesafio() {
-      const frase = CANCIONES[currentSong][phraseIdx];
-      const randomNoteIdx = frase.notas[Math.floor(Math.random() * frase.notas.length)];
-      quizTargetNote = NOTAS[randomNoteIdx];
-      quizOpen = true;
-
-      const choices = document.getElementById('noteChoices');
-      choices.innerHTML = '';
-      NOTAS.forEach(n => {
-        const b = document.createElement('button');
-        b.className = 'choice-btn';
-        b.textContent = n.nombre;
-        b.onclick = () => verificarRespuestaQuiz(n.nombre);
-        choices.appendChild(b);
-      });
-
-      document.getElementById('quizModal').classList.add('open');
-      setTimeout(() => reproducirNota(quizTargetNote), 250);
-    }
-
-    function verificarRespuestaQuiz(nombreElegido) {
-      if (nombreElegido === quizTargetNote.nombre) {
-        vibrarControl();
-        stars += 2;
-        document.getElementById('starCount').textContent = stars;
-        quizOpen = false;
-        document.getElementById('quizModal').classList.remove('open');
-        phraseIdx = (phraseIdx + 1) % CANCIONES[currentSong].length;
-        stepIdx = 0;
-        renderPentagrama();
-        document.getElementById('statusToast').textContent = `⭐ ¡Correcto (${quizTargetNote.nombre})! +2 estrellitas. Pasas a la siguiente frase.`;
-      } else {
-        reproducirNota(quizTargetNote);
-        document.getElementById('statusToast').textContent = `👂 Escucha de nuevo la altura en el pentagrama e intenta otra vez.`;
-      }
-    }
-
-    function seleccionarInstrumento(tipo, costo, el) {
-      if (stars < costo) {
-        document.getElementById('statusToast').textContent = `⭐ Necesitas ${costo} estrellitas para desbloquear este timbre.`;
-        return;
-      }
-      instrument = tipo;
-      document.querySelectorAll('[id^="inst-"]').forEach(i => i.classList.remove('selected'));
-      el.classList.add('selected');
-      const nombres = { piano: 'Piano 🎹', violin: 'Violín 🎻', synth: 'Sintetizador 🎛️' };
-      document.getElementById('instLabel').textContent = `Timbre: ${nombres[tipo]}`;
-      reproducirNota(NOTAS[0]);
-    }
-
-    function seleccionarPersonaje(icono, tema, costo, el) {
-      if (stars < costo) {
-        document.getElementById('statusToast').textContent = `⭐ Necesitas ${costo} estrellitas para desbloquear este personaje.`;
-        return;
-      }
-      document.getElementById('charIcon').textContent = icono;
-      const overlay = document.getElementById('gameModalOverlay');
-      overlay.className = 'game-modal-overlay open' + (tema === 'default' ? '' : ` theme-${tema}`);
-      el.parentElement.querySelectorAll('.unlock-item').forEach(i => i.classList.remove('selected'));
-      el.classList.add('selected');
-    }
-
-    renderPentagrama();
   </script>
 </body>
 </html>
