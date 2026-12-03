@@ -90,10 +90,6 @@ Este repositorio reúne la lámina interactiva de Propuesta de Mejora y Plan de 
 
 🚀 Instrucciones de Ejecución
 
-Clona o descarga este repositorio en tu equipo.
-
-Abre propuesta_mejora.html en cualquier navegador web moderno (Chrome, Edge, Firefox).
-
 Utiliza las pestañas superiores (Vista Completa, 1. Diagnóstico Crítico, 2. Propuesta de Rediseño, 3. Plan de Trabajo) para navegar entre los apartados durante la presentación.
 
 Autora: Florencia Andrea Bichon Pino
